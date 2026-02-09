@@ -1,25 +1,39 @@
 package bullscows;
+import java.util.Scanner;
 
 public class Main {
 
     public static void main(String[] args){
-        System.out.println("The secret code is prepared: ****.\n");
 
-        System.out.println("Turn 1. Answer:");
-        System.out.println("1234");
-        System.out.println("Grade: 1 cow.\n");
+        Scanner scanner = new Scanner(System.in);
 
-        System.out.println("Turn 2. Answer:");
-        System.out.println("5678");
-        System.out.println("Grade: 1 bull and 1 cow.\n");
+        String secret = "9305";
+        String guess = scanner.nextLine();  // Utilisateur tape un nombre.
 
-        System.out.println("Turn 3. Answer:");
-        System.out.println("9087");
-        System.out.println("Grade: 1 bull.\n");
+        int bulls = 0;
+        int cows = 0;
 
-        System.out.println("Turn 4. Answer:");
-        System.out.println("9305");
-        System.out.println("Grade: 4 bulls.");
-        System.out.println("Congrats! The secret code is 9305.");
+        // Calcul des bulls
+        for(int i = 0; i < 4; i++){
+            if(guess.charAt(i) == secret.charAt(i)) {
+                bulls++;
+            }
+        }
+
+        // Calcul des cows
+        for(int i = 0; i < 4; i++){
+            char g = guess.charAt(i);
+        }
+        System.out.println("Grade: ");
+
+        if(bulls == 0 && cows == 0){
+            System.out.println("None. The secret code is " + secret + ".");
+        }else{
+            if(bulls > 0) System.out.println(bulls + " bull(s)");
+            if(bulls > 0 && cows > 0) System.out.println(cows + " and");
+            if(cows > 0) System.out.println(cows + " cow(s)");
+            System.out.println("The secret code is " + secret + ".");
+        }
+
     }
 }
